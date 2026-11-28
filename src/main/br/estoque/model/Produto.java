@@ -9,7 +9,17 @@ public class Produto {
 	private BigDecimal preco;
 	private int quantidadeEstoque;
 	
+	public void adicionarEstoque(){
+		
+	}
 	
+	public void retirarEstoque(){
+			
+		}
+	
+	public void exibirInformacoes(){
+		
+	}
 	
 	public int getId() {
 		return id;
