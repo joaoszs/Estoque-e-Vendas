@@ -15,6 +15,8 @@ public class Produto {
 			throw new IllegalArgumentException ("o ID deve ser maior que zero");
 		} else if (nome == null || nome.isBlank()) {
 			throw new IllegalArgumentException ("Nome vazio ou null, verifique novamente.");
+		} else if (preco == null || preco.signum() <= 0) {
+			throw new IllegalArgumentException ("Valor zerado, nulo ou negativo. Verifique novamente.");
 		}
 		
 		
