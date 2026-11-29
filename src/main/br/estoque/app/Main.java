@@ -10,7 +10,7 @@ public class Main {
 				1, 
 				"Camiseta nike",
 				new BigDecimal("155.99"),
-				-1,
+				5,
 				true);
 		
 		System.out.println("");

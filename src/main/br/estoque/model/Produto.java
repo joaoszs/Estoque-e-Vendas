@@ -10,7 +10,7 @@ public class Produto {
 	private int quantidadeEstoque;
 	
 	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
-		
+			
 		if(id <= 0) {
 			throw new IllegalArgumentException ("o ID deve ser maior que zero");
 		} else if (nome == null || nome.isBlank()) {
@@ -19,6 +19,8 @@ public class Produto {
 			throw new IllegalArgumentException ("Valor zerado, nulo ou negativo. Verifique novamente.");
 		} else if (quantidadeEstoque < 0) {
 			throw new IllegalArgumentException ("A quantidade do estoque nao pode ser negativa");
+		} else if (ativo == false) {
+			
 		}
 		
 		
@@ -28,6 +30,12 @@ public class Produto {
 		this.preco = preco;
 		this.quantidadeEstoque = quantidadeEstoque;
 		this.ativo = ativo;
+	}
+	
+	private void validar(boolean condicaoInvalida, String mensagem) {
+	    if (condicaoInvalida) {
+	        throw new IllegalArgumentException(mensagem);
+	    }
 	}
 	
 	public void adicionarEstoque(int quantidade){
