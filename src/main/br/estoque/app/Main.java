@@ -19,7 +19,7 @@ public class Main {
 		System.out.println("");
 		Camiseta.exibirInformacoes();
 		System.out.println("");
-		Camiseta.retirarEstoque(3);
+		Camiseta.retirarEstoque(1);
 		System.out.println("");
 		Camiseta.exibirInformacoes();
 	}

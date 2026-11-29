@@ -26,7 +26,7 @@ public class Produto {
 	}
 	
 	public void retirarEstoque(int quantidade){
-			if (quantidade < quantidadeEstoque) {
+			if (quantidade < quantidadeEstoque && quantidade > 0) {
 				quantidadeEstoque -= quantidade;
 				System.out.println("Retirado " + quantidade + " do estoque com sucesso!");
 			} else {
