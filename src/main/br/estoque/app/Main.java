@@ -8,7 +8,7 @@ public class Main {
 		
 		Produto camiseta = new Produto(
 				1, 
-				"",
+				" ",
 				new BigDecimal("55.49"),
 				5,
 				true);
