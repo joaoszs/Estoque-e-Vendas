@@ -6,21 +6,22 @@ import java.math.BigDecimal;
 public class Main {
 	public static void main(String[] args) {
 		
-		Produto Camiseta = new Produto(
+		Produto camiseta = new Produto(
 				1, 
 				"camisa",
 				new BigDecimal("55.49"),
-				5);
+				5,
+				true);
 		
 		System.out.println("");
-		Camiseta.exibirInformacoes();
+		camiseta.exibirInformacoes();
 		System.out.println("");
-		Camiseta.adicionarEstoque(5);
+		camiseta.adicionarEstoque(5);
 		System.out.println("");
-		Camiseta.exibirInformacoes();
+		camiseta.exibirInformacoes();
 		System.out.println("");
-		Camiseta.retirarEstoque(1);
+		camiseta.retirarEstoque(10);
 		System.out.println("");
-		Camiseta.exibirInformacoes();
+		camiseta.exibirInformacoes();
 	}
 }
