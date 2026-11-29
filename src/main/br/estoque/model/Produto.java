@@ -9,11 +9,12 @@ public class Produto {
 	private BigDecimal preco;
 	private int quantidadeEstoque;
 	
-	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque) {
+	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
 		this.quantidadeEstoque = quantidadeEstoque;
+		this.ativo = ativo;
 	}
 	
 	public void adicionarEstoque(int quantidade){
@@ -26,7 +27,7 @@ public class Produto {
 	}
 	
 	public void retirarEstoque(int quantidade){
-			if (quantidade < quantidadeEstoque && quantidade > 0) {
+			if (quantidade <= quantidadeEstoque && quantidade > 0) {
 				quantidadeEstoque -= quantidade;
 				System.out.println("Retirado " + quantidade + " do estoque com sucesso!");
 			} else {
