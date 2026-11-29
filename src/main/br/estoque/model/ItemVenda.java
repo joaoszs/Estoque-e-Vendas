@@ -7,14 +7,15 @@ public class ItemVenda {
 	private int quantidade;
 	BigDecimal precoUnitario;
 	
-	public ItemVenda (Produto produto, int quantidade, BigDecimal precoUnitario) {
+	public ItemVenda (Produto produto, int quantidade) {
 		this.produto = produto;
 		this.quantidade = quantidade;
-		this.precoUnitario = precoUnitario;
+		this.precoUnitario = produto.getPreco();
 	}
 	
-	public void calcularSubtotal(){
-		
+	public BigDecimal calcularSubtotal(){
+		Produto.validar(quantidade < 0, "A quantidade deve ser maior que zero.");
+	    return precoUnitario.multiply(BigDecimal.valueOf(quantidade));
 	}
 	
 	public Produto getProduto() {

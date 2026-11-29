@@ -6,7 +6,7 @@ public class Produto {
 	
 	private int id;
 	private String nome;
-	private BigDecimal preco;
+	BigDecimal preco;
 	private int quantidadeEstoque;
 	
 	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
@@ -24,7 +24,7 @@ public class Produto {
 		this.ativo = ativo;
 	}
 	
-	private void validar(boolean condicaoInvalida, String mensagem) {
+	public static void validar(boolean condicaoInvalida, String mensagem) {
 	    if (condicaoInvalida) {
 	        throw new IllegalArgumentException(mensagem);
 	    }
