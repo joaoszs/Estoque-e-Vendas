@@ -9,7 +9,7 @@ public class Main {
 		Produto camiseta = new Produto(
 				1, 
 				"Camiseta nike",
-				new BigDecimal("0"),
+				new BigDecimal("-1"),
 				5,
 				true);
 		
