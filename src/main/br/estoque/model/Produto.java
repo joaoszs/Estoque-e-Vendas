@@ -13,7 +13,11 @@ public class Produto {
 		
 		if(id <= 0) {
 			throw new IllegalArgumentException ("o ID deve ser maior que zero");
+		} else if (nome == null || nome.isBlank()) {
+			throw new IllegalArgumentException ("Nome vazio ou null, verifique novamente.");
 		}
+		
+		
 		
 		this.id = id;
 		this.nome = nome;

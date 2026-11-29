@@ -7,8 +7,8 @@ public class Main {
 	public static void main(String[] args) {
 		
 		Produto camiseta = new Produto(
-				0, 
-				"camisa",
+				1, 
+				"",
 				new BigDecimal("55.49"),
 				5,
 				true);
