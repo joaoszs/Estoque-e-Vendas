@@ -16,8 +16,12 @@ public class Produto {
 		this.quantidadeEstoque = quantidadeEstoque;
 	}
 	
-	public void adicionarEstoque(){
-		
+	public void adicionarEstoque(int quantidade){
+		if (quantidade > 0) {
+			quantidadeEstoque += quantidade;
+		} else {
+			throw new IllegalArgumentException ("Quantidade invalida, verifique a quantidade digitada");
+		}
 	}
 	
 	public void retirarEstoque(){
