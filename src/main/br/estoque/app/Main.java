@@ -9,8 +9,8 @@ public class Main {
 		Produto camiseta = new Produto(
 				1, 
 				"Camiseta nike",
-				new BigDecimal("-1"),
-				5,
+				new BigDecimal("155.99"),
+				-1,
 				true);
 		
 		System.out.println("");

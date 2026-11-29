@@ -17,6 +17,8 @@ public class Produto {
 			throw new IllegalArgumentException ("Nome vazio ou null, verifique novamente.");
 		} else if (preco == null || preco.signum() <= 0) {
 			throw new IllegalArgumentException ("Valor zerado, nulo ou negativo. Verifique novamente.");
+		} else if (quantidadeEstoque < 0) {
+			throw new IllegalArgumentException ("A quantidade do estoque nao pode ser negativa");
 		}
 		
 		
