@@ -12,7 +12,7 @@ public class Produto {
 	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
 		
 		if(id <= 0) {
-			System.out.println("o ID deve ser maior que zero");
+			throw new IllegalArgumentException ("o ID deve ser maior que zero");
 		}
 		
 		this.id = id;
