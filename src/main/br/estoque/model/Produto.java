@@ -10,20 +10,12 @@ public class Produto {
 	private int quantidadeEstoque;
 	
 	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
-			
-		if(id <= 0) {
-			throw new IllegalArgumentException ("o ID deve ser maior que zero");
-		} else if (nome == null || nome.isBlank()) {
-			throw new IllegalArgumentException ("Nome vazio ou null, verifique novamente.");
-		} else if (preco == null || preco.signum() <= 0) {
-			throw new IllegalArgumentException ("Valor zerado, nulo ou negativo. Verifique novamente.");
-		} else if (quantidadeEstoque < 0) {
-			throw new IllegalArgumentException ("A quantidade do estoque nao pode ser negativa");
-		} else if (ativo == false) {
-			
-		}
 		
-		
+		validar(id <= 0, "O ID deve ser maior que zero.");
+		validar(nome == null || nome.isBlank(), "Nome vazio ou null, verifique novamente.");
+		validar(preco == null || preco.signum() <= 0, "Valor zerado, nulo ou negativo. Verifique novamente.");
+		validar(quantidadeEstoque < 0, "A quantidade do estoque não pode ser negativa.");
+		validar(!ativo, "O item precisa estar ativo.");
 		
 		this.id = id;
 		this.nome = nome;
