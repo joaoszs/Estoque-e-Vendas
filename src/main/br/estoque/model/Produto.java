@@ -9,7 +9,7 @@ public class Produto {
 	private BigDecimal preco;
 	private int quantidadeEstoque;
 	
-	public void Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque) {
+	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque) {
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
@@ -19,17 +19,25 @@ public class Produto {
 	public void adicionarEstoque(int quantidade){
 		if (quantidade > 0) {
 			quantidadeEstoque += quantidade;
+			System.out.println("Adicionado " + quantidade +" quantidade com sucesso!");
 		} else {
 			throw new IllegalArgumentException ("Quantidade invalida, verifique a quantidade digitada");
 		}
 	}
 	
-	public void retirarEstoque(){
-			
+	public void retirarEstoque(int quantidade){
+			if (quantidade < quantidadeEstoque) {
+				quantidadeEstoque -= quantidade;
+				System.out.println("Retirado " + quantidade + " do estoque com sucesso!");
+			} else {
+				throw new IllegalArgumentException ("Quantidade invalida, verifique a quantidade digitada");
+			}
 		}
 	
 	public void exibirInformacoes(){
-		
+		System.out.println("Nome do produto: " + getNome());
+		System.out.println("Preco do produto: " + getPreco());
+		System.out.println("Quantidade: " + getQuantidadeEstoque());
 	}
 	
 	public int getId() {
