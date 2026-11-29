@@ -10,6 +10,11 @@ public class Produto {
 	private int quantidadeEstoque;
 	
 	public  Produto(int id, String nome, BigDecimal preco, int quantidadeEstoque, boolean ativo) {
+		
+		if(id <= 0) {
+			System.out.println("o ID deve ser maior que zero");
+		}
+		
 		this.id = id;
 		this.nome = nome;
 		this.preco = preco;
