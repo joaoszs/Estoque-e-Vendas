@@ -3,9 +3,9 @@ package main.br.estoque.model;
 import java.math.BigDecimal;
 
 public class ItemVenda {
-	Produto produto;
+	private Produto produto;
 	private int quantidade;
-	BigDecimal precoUnitario;
+	private BigDecimal precoUnitario;
 	
 	public ItemVenda (Produto produto, int quantidade) {
 		
