@@ -16,6 +16,8 @@ public class Venda {
 		this.itens = itens;
 		this.finalizada = finalizada;
 	}
+	 
+	
 	
 	public int getId() {
 		return id;
