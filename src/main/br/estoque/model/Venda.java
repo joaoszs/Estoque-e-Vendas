@@ -1,5 +1,6 @@
 package main.br.estoque.model;
 
+import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -8,4 +9,37 @@ public class Venda {
 	private LocalDate data;
 	private ArrayList<ItemVenda> itens;
 	private boolean finalizada;
+	
+	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada) {
+		this.id = id;
+		this.data = data;
+		this.itens = itens;
+		this.finalizada = finalizada;
+	}
+	
+	public int getId() {
+		return id;
+	}
+	public void setId(int id) {
+		this.id = id;
+	}
+	public LocalDate getData() {
+		return data;
+	}
+	public void setData(LocalDate data) {
+		this.data = data;
+	}
+	public ArrayList<ItemVenda> getItens() {
+		return itens;
+	}
+	public void setItens(ArrayList<ItemVenda> itens) {
+		this.itens = itens;
+	}
+	public boolean isFinalizada() {
+		return finalizada;
+	}
+	public void setFinalizada(boolean finalizada) {
+		this.finalizada = finalizada;
+	}
 }
+
