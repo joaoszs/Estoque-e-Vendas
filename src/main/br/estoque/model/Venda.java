@@ -20,8 +20,8 @@ public class Venda {
 		this.produto = produto;
 	}
 	 
-	public void adicionarItem() {
-		
+	public void adicionarItem(ItemVenda item) {
+		itens.add(item);
 	}
 	
 	public BigDecimal calcularTotal() {
