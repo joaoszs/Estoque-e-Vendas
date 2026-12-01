@@ -13,6 +13,7 @@ public class Venda {
 	private boolean finalizada;
 	
 	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada, Produto produto) {
+		
 		this.id = id;
 		this.data = data;
 		this.itens = new ArrayList<ItemVenda>();
@@ -21,6 +22,17 @@ public class Venda {
 	}
 	 
 	public void adicionarItem(ItemVenda item) {
+		
+		if (finalizada) {
+	        throw new IllegalStateException(
+	                "A venda já foi finalizada.");
+	    }
+
+	    if (item == null) {
+	        throw new IllegalArgumentException(
+	                "O item não pode ser nulo.");
+	    }
+		
 		itens.add(item);
 	}
 	
