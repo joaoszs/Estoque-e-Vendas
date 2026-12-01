@@ -14,6 +14,21 @@ public class Venda {
 	
 	public Venda(int id, LocalDate data) {
 
+		if (id <= 0) {
+	        throw new IllegalArgumentException(
+	                "O ID da venda deve ser maior que zero.");
+	    }
+
+	    if (data == null) {
+	        throw new IllegalArgumentException(
+	                "A data da venda não pode ser nula.");
+	    }
+
+	    if (data.isAfter(LocalDate.now())) {
+	        throw new IllegalArgumentException(
+	                "A data da venda não pode ser futura.");
+	    }
+		
 	    this.id = id;
 	    this.data = data;
 	    this.itens = new ArrayList<>();
