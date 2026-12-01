@@ -12,13 +12,12 @@ public class Venda {
 	private ArrayList<ItemVenda> itens;
 	private boolean finalizada;
 	
-	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada, Produto produto) {
-		
-		this.id = id;
-		this.data = data;
-		this.itens = new ArrayList<ItemVenda>();
-		this.finalizada = false;
-		this.produto = produto;
+	public Venda(int id, LocalDate data) {
+
+	    this.id = id;
+	    this.data = data;
+	    this.itens = new ArrayList<>();
+	    this.finalizada = false;
 	}
 	 
 	public void adicionarItem(ItemVenda item) {
