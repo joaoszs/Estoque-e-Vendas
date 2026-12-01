@@ -48,6 +48,16 @@ public class Venda {
 	
 	public void finalizar() {
 		
+		if (finalizada) {
+	        throw new IllegalStateException(
+	                "A venda já foi finalizada.");
+	    }
+
+	    if (itens.isEmpty()) {
+	        throw new IllegalStateException(
+	                "A venda não possui itens.");
+	    }
+		
 		for (ItemVenda item : itens) {
 			Produto produto = item.getProduto();
 			int quantidade = item.getQuantidade();
