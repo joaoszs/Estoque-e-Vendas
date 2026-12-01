@@ -27,7 +27,7 @@ public class Venda {
 	        throw new IllegalStateException(
 	                "A venda já foi finalizada.");
 	    }
-
+		
 	    if (item == null) {
 	        throw new IllegalArgumentException(
 	                "O item não pode ser nulo.");
@@ -37,8 +37,13 @@ public class Venda {
 	}
 	
 	public BigDecimal calcularTotal() {
-		return null;
-			
+		BigDecimal total = BigDecimal.ZERO;
+		
+		for (ItemVenda item : itens) {
+			total = total.add(item.calcularSubtotal());
+		}
+		
+		return total; 	
 		}
 	
 	public void finalizar() {
