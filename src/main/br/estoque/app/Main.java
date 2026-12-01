@@ -2,26 +2,45 @@ package main.br.estoque.app;
 
 import main.br.estoque.model.ItemVenda;
 import main.br.estoque.model.Produto;
+import main.br.estoque.model.Venda;
+
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class Main {
 	public static void main(String[] args) {
 		
-		Produto mouse = new Produto(
+		Produto camiseta = new Produto(
 		        1,
-		        "Mouse",
+		        "Camiseta",
 		        new BigDecimal("55.49"),
 		        10,
 		        true
 		);
 
-		ItemVenda item = new ItemVenda(mouse, 3);
+		Produto calca = new Produto(
+		        2,
+		        "Calça",
+		        new BigDecimal("100.00"),
+		        5,
+		        true
+		);
 
-		System.out.println(item.calcularSubtotal());
+		ItemVenda item1 = new ItemVenda(camiseta, 3);
 
-		mouse.setPreco(new BigDecimal("80.00"));
+		ItemVenda item2 = new ItemVenda(calca, 2);
 
-		System.out.println(item.calcularSubtotal());
-		System.out.println(mouse.getPreco());
+		Venda venda = new Venda(1, LocalDate.now(), null, false, calca);
+
+		venda.adicionarItem(item1);
+		venda.adicionarItem(item2);
+
+		venda.finalizar();
+
+		venda.exibirResumo();
+
+		System.out.println(camiseta.getQuantidadeEstoque());
+		System.out.println(calca.getQuantidadeEstoque());
+		
 	}
 }
