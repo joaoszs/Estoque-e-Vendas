@@ -6,16 +6,18 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Venda {
+	private Produto produto; 
 	private int id;
 	private LocalDate data;
 	private ArrayList<ItemVenda> itens;
 	private boolean finalizada;
 	
-	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada) {
+	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada, Produto produto) {
 		this.id = id;
 		this.data = data;
 		this.itens = itens;
 		this.finalizada = finalizada;
+		this.produto = produto;
 	}
 	 
 	public void adicionarItem() {
