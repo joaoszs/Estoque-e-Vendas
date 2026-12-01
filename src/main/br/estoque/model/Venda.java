@@ -1,6 +1,7 @@
 package main.br.estoque.model;
 
 import java.lang.reflect.Array;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -17,7 +18,22 @@ public class Venda {
 		this.finalizada = finalizada;
 	}
 	 
+	public void adicionarItem() {
+		
+	}
 	
+	public BigDecimal calcularTotal() {
+		return null;
+			
+		}
+	
+	public void finalizar() {
+		
+	}
+	
+	public void exibirResumo() {
+		
+	}
 	
 	public int getId() {
 		return id;
