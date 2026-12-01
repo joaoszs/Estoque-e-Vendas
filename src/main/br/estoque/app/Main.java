@@ -28,7 +28,7 @@ public class Main {
 
 		ItemVenda item1 = new ItemVenda(camiseta, 3);
 
-		ItemVenda item2 = new ItemVenda(calca, 2);
+		ItemVenda item2 = new ItemVenda(calca, 6);
 
 		Venda venda = new Venda(1, LocalDate.now());
 
