@@ -48,6 +48,13 @@ public class Venda {
 	
 	public void finalizar() {
 		
+		for (ItemVenda item : itens) {
+			Produto produto = item.getProduto();
+			int quantidade = item.getQuantidade();
+			produto.retirarEstoque(quantidade);
+		}
+		
+		this.finalizada = true;
 	}
 	
 	public void exibirResumo() {
