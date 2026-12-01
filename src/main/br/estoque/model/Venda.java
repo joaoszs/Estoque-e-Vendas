@@ -15,8 +15,8 @@ public class Venda {
 	public Venda (int id, LocalDate data, ArrayList<ItemVenda> itens, boolean finalizada, Produto produto) {
 		this.id = id;
 		this.data = data;
-		this.itens = itens;
-		this.finalizada = finalizada;
+		this.itens = new ArrayList<ItemVenda>();
+		this.finalizada = false;
 		this.produto = produto;
 	}
 	 
