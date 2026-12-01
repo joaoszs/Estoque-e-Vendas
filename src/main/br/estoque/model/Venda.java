@@ -69,6 +69,16 @@ public class Venda {
 	
 	public void exibirResumo() {
 		
+		for (ItemVenda item : itens) {
+
+	        System.out.println("Produto: "+ item.getProduto().getNome());
+	        System.out.println("Quantidade: "+ item.getQuantidade());
+	        System.out.println("Preço unitário: "+ item.getPrecoUnitario());
+	        System.out.println("Subtotal: "+ item.calcularSubtotal());
+	        System.out.println("------------------------");
+	    }
+			System.out.println("Total: " + calcularTotal());
+			System.out.println("Finalizada: " + finalizada);
 	}
 	
 	public int getId() {
