@@ -89,11 +89,12 @@ public class Venda {
 	        }
 	    }
 		
-		for (ItemVenda item : itens) {
-			Produto produto = item.getProduto();
-			int quantidade = item.getQuantidade();
-			produto.retirarEstoque(quantidade);
-		}
+	    for (ItemVenda item : itens) {
+	        Produto produto = item.getProduto();
+	        int quantidade = item.getQuantidade();
+	        produto.retirarEstoque(quantidade);
+	    }
+
 		
 		this.finalizada = true;
 	}
