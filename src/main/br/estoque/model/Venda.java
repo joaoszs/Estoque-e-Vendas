@@ -1,12 +1,10 @@
 package main.br.estoque.model;
 
-import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Venda {
-	private Produto produto; 
 	private int id;
 	private LocalDate data;
 	private ArrayList<ItemVenda> itens;
