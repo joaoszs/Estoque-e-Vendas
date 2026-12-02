@@ -71,6 +71,23 @@ public class Venda {
 	        throw new IllegalStateException(
 	                "A venda não possui itens.");
 	    }
+	    
+	    for (ItemVenda item : itens) {
+	    	Produto produto = item.getProduto();
+	        
+	        int quantidadeTotal = 0;
+
+	        for (ItemVenda outroItem : itens) {
+	            if (outroItem.getProduto() == produto) {
+	                quantidadeTotal += outroItem.getQuantidade();
+	            }
+	        }
+	        
+	        if (quantidadeTotal > produto.getQuantidadeEstoque()) {
+	            throw new IllegalStateException(
+	                    "Estoque insuficiente para " + produto.getNome());
+	        }
+	    }
 		
 		for (ItemVenda item : itens) {
 			Produto produto = item.getProduto();
