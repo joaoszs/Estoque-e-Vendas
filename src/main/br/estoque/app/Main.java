@@ -3,44 +3,43 @@ package main.br.estoque.app;
 import main.br.estoque.model.ItemVenda;
 import main.br.estoque.model.Produto;
 import main.br.estoque.model.Venda;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class Main {
-	public static void main(String[] args) {
-		
-		Produto camiseta = new Produto(
-		        1,
-		        "Camiseta",
-		        new BigDecimal("55.49"),
-		        10,
-		        true
-		);
 
-		Produto calca = new Produto(
-		        2,
-		        "Calça",
-		        new BigDecimal("100.00"),
-		        5,
-		        true
-		);
+    public static void main(String[] args) {
+        testarVendaValida();
+    }
 
-		ItemVenda item1 = new ItemVenda(camiseta, 3);
+    private static void testarVendaValida() {
 
-		ItemVenda item2 = new ItemVenda(calca, 6);
+        System.out.println("--- TESTE: VENDA VÁLIDA ---");
 
-		Venda venda = new Venda(1, LocalDate.now());
+        Produto camiseta = new Produto(
+                1,
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10,
+                true
+        );
 
-		venda.adicionarItem(item1);
-		venda.adicionarItem(item2);
+        ItemVenda item = new ItemVenda(camiseta, 3);
 
-		venda.finalizar();
+        Venda venda = new Venda(1, LocalDate.now());
 
-		venda.exibirResumo();
+        venda.adicionarItem(item);
+        venda.finalizar();
 
-		System.out.println(camiseta.getQuantidadeEstoque());
-		System.out.println(calca.getQuantidadeEstoque());
-		
-	}
+        System.out.println("Estoque esperado: 7");
+        System.out.println("Estoque atual: "
+                + camiseta.getQuantidadeEstoque());
+
+        System.out.println("Total esperado: 166.47");
+        System.out.println("Total atual: "
+                + venda.calcularTotal());
+
+        System.out.println("Finalizada: "
+                + venda.isFinalizada());
+    }
 }
