@@ -41,5 +41,16 @@ public class Main {
 
         System.out.println("Finalizada: "
                 + venda.isFinalizada());
+        
+        
+    }
+    
+    private static void verificar(
+    	boolean condicao, String descricao) {
+	        if (condicao) {
+	            System.out.println("[PASSOU] " + descricao);
+	        } else {
+	            System.out.println("[FALHOU] " + descricao);
+	        }
     }
 }
