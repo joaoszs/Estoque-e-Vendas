@@ -100,4 +100,39 @@ public class Main {
         );
     }
     
+    private static void testarProdutosRepetidos() {
+
+        System.out.println("=== TESTE: PRODUTOS REPETIDOS ===");
+
+        Produto camiseta = new Produto(
+                1,
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10,
+                true
+        );
+
+        Venda venda = new Venda(1, LocalDate.now());
+        venda.adicionarItem(new ItemVenda(camiseta, 6));
+        venda.adicionarItem(new ItemVenda(camiseta, 7));
+
+        try {
+            venda.finalizar();
+            verificar(false, "Venda deveria ser recusada");
+
+        } catch (IllegalStateException e) {
+            verificar(true, "Estoque insuficiente identificado");
+        }
+
+        verificar(
+                camiseta.getQuantidadeEstoque() == 10,
+                "Estoque original preservado"
+        );
+
+        verificar(
+                !venda.isFinalizada(),
+                "Venda não finalizada"
+        );
+    }
+    
 }
