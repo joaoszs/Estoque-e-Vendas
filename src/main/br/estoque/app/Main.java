@@ -52,5 +52,52 @@ public class Main {
 	        } else {
 	            System.out.println("[FALHOU] " + descricao);
 	        }
+	        
     }
+    
+    private static void testarEstoqueInsuficiente() {
+
+        System.out.println("=== TESTE: ESTOQUE INSUFICIENTE ===");
+
+        Produto camiseta = new Produto(
+                1,
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10,
+                true
+        );
+
+        Produto calca = new Produto(
+                2,
+                "Calça",
+                new BigDecimal("100.00"),
+                5,
+                true
+        );
+
+        Venda venda = new Venda(1, LocalDate.now());
+        venda.adicionarItem(new ItemVenda(camiseta, 3));
+        venda.adicionarItem(new ItemVenda(calca, 8));
+
+        try {
+            venda.finalizar();
+            verificar(false, "Deveria lançar uma exceção");
+        } catch (IllegalStateException e) {
+            verificar(true, "Exceção lançada corretamente");
+            System.out.println(e.getMessage());
+        }
+        verificar(
+                camiseta.getQuantidadeEstoque() == 10,
+                "Estoque da camiseta preservado"
+        );
+        verificar(
+                calca.getQuantidadeEstoque() == 5,
+                "Estoque da calça preservado"
+        );
+        verificar(
+                !venda.isFinalizada(),
+                "Venda permanece aberta"
+        );
+    }
+    
 }
