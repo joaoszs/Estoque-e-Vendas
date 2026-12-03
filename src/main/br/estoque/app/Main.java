@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public class Main {
 
     public static void main(String[] args) {
-    	testarEstoqueInsuficiente();
+    	testarProdutosRepetidos();
     }
 
     private static void testarVendaValida() {
