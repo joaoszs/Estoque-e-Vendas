@@ -36,6 +36,18 @@ public class Loja {
 	        }
 	    }
 	    
+	    Produto novoProduto = new Produto(
+	            proximoIdProduto,
+	            nome.trim(),
+	            preco,
+	            quantidade,
+	            true
+	    );
+	    
+	    produtos.add(novoProduto);
+	    proximoIdProduto++;
+
+	    
 	}
 	
 	public void buscarProdutoPorId() {
