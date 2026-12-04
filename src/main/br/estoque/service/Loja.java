@@ -25,6 +25,17 @@ public class Loja {
 	    Produto.validar(preco == null || preco.signum() <= 0,"O preço deve ser maior que zero.");
 	    Produto.validar(quantidade <= 0,"A quantidade deve ser maior que zero.");
 	
+	    for (Produto produto : produtos) {
+	        if (produto.getNome().trim().equalsIgnoreCase(nome.trim())) {
+	            if (produto.getPreco().compareTo(preco) != 0) {
+	                System.out.println(
+	                    "Preço diferente. O preço original será mantido.");
+	            }
+	            produto.adicionarEstoque(quantidade);
+	            return;
+	        }
+	    }
+	    
 	}
 	
 	public void buscarProdutoPorId() {
