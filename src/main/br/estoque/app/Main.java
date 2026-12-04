@@ -11,15 +11,20 @@ import java.time.LocalDate;
 public class Main {
 
     public static void main(String[] args) {
+    	
     	Loja loja = new Loja();
     	
     	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);    	
     	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
-
+    	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 5);
+    	loja.cadastrarProduto("camiseta", new BigDecimal("60.00"), 3);
+    	loja.cadastrarProduto("Calça", new BigDecimal("99.90"), 4);
+    	
     	for (Produto produto : loja.getProdutos()) {
     	    produto.exibirInformacoes();
     	    System.out.println("--------");
     	}
+    	
     }
 
     private static void testarVendaValida() {
