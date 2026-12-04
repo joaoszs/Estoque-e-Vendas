@@ -46,8 +46,6 @@ public class Loja {
 	    
 	    produtos.add(novoProduto);
 	    proximoIdProduto++;
-
-	    
 	}
 	
 	public void buscarProdutoPorId() {
