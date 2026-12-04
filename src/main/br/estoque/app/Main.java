@@ -145,22 +145,21 @@ public class Main {
         );
     }
     
-    private static void testarQuantidadeNegativa() {
+    private static void testarCadastroInvalido() {
 
         Loja loja = new Loja();
 
-        System.out.println("=== TESTE: QUANTIDADE NEGATIVA ===");
-
         try {
-            loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), -5);
+            loja.cadastrarProduto("Camiseta", new BigDecimal("-55.49"), 10);
 
             System.out.println("FALHOU: deveria lançar uma exceção.");
 
         } catch (IllegalArgumentException e) {
-            System.out.println("PASSOU: " + e.getMessage());
+            System.out.println("Exceção capturada: " + e.getMessage());
         }
 
-        System.out.println();
+        System.out.println("Quantidade de produtos: " + loja.getProdutos().size());
+        System.out.println("Próximo ID: " + loja.getProximoIdProduto());
     }
     
 }
