@@ -10,11 +10,8 @@ public class Loja {
 	private ArrayList<Venda> vendas; 
 	private int proximoIdProduto;
 	private int proximoIdVenda;
-	public ArrayList<Produto>
-
 	
-	
-	getProdutos() {
+	public ArrayList<Produto> getProdutos() {
 		return produtos;
 	}
 	
