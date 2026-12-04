@@ -50,31 +50,15 @@ public class Loja {
 		return produtos;
 	}
 	
-	public void setProdutos(ArrayList<Produto> produtos) {
-		this.produtos = produtos;
-	}
-	
 	public ArrayList<Venda> getVendas() {
 		return vendas;
-	}
-	
-	public void setVendas(ArrayList<Venda> vendas) {
-		this.vendas = vendas;
 	}
 	
 	public int getProximoIdProduto() {
 		return proximoIdProduto;
 	}
 	
-	public void setProximoIdProduto(int proximoIdProduto) {
-		this.proximoIdProduto = proximoIdProduto;
-	}
-	
 	public int getProximoIdVenda() {
 		return proximoIdVenda;
-	}
-	
-	public void setProximoIdVenda(int proximoIdVenda) {
-		this.proximoIdVenda = proximoIdVenda;
 	} 
 }
