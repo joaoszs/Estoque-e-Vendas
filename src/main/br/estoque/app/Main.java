@@ -3,13 +3,17 @@ package main.br.estoque.app;
 import main.br.estoque.model.ItemVenda;
 import main.br.estoque.model.Produto;
 import main.br.estoque.model.Venda;
+import main.br.estoque.service.Loja;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class Main {
 
     public static void main(String[] args) {
-    	testarProdutosRepetidos();
+    	Loja loja = new Loja();
+
+    	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
     }
 
     private static void testarVendaValida() {
