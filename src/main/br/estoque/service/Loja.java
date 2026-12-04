@@ -9,5 +9,40 @@ public class Loja {
 	private ArrayList<Produto> produtos; 
 	private ArrayList<Venda> vendas; 
 	private int proximoIdProduto;
-	private int proximoIdVenda; 
+	private int proximoIdVenda;
+	public ArrayList<Produto>
+
+	
+	
+	getProdutos() {
+		return produtos;
+	}
+	
+	public void setProdutos(ArrayList<Produto> produtos) {
+		this.produtos = produtos;
+	}
+	
+	public ArrayList<Venda> getVendas() {
+		return vendas;
+	}
+	
+	public void setVendas(ArrayList<Venda> vendas) {
+		this.vendas = vendas;
+	}
+	
+	public int getProximoIdProduto() {
+		return proximoIdProduto;
+	}
+	
+	public void setProximoIdProduto(int proximoIdProduto) {
+		this.proximoIdProduto = proximoIdProduto;
+	}
+	
+	public int getProximoIdVenda() {
+		return proximoIdVenda;
+	}
+	
+	public void setProximoIdVenda(int proximoIdVenda) {
+		this.proximoIdVenda = proximoIdVenda;
+	} 
 }
