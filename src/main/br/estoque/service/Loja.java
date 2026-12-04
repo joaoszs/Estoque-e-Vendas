@@ -11,6 +11,13 @@ public class Loja {
 	private int proximoIdProduto;
 	private int proximoIdVenda;
 	
+	public Loja() {
+	    this.produtos = new ArrayList<>();
+	    this.vendas = new ArrayList<>();
+	    this.proximoIdProduto = 1;
+	    this.proximoIdVenda = 1;
+	}
+	
 	public void cadastrarProduto() {
 		
 	}
