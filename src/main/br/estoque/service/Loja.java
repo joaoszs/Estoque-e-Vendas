@@ -11,6 +11,34 @@ public class Loja {
 	private int proximoIdProduto;
 	private int proximoIdVenda;
 	
+	public void cadastrarProduto() {
+		
+	}
+	
+	public void buscarProdutoPorId() {
+			
+		}
+	
+	public void listarProdutos() {
+		
+	}
+	
+	public void adicionarEstoque() {
+		
+	}
+	
+	public void criarVenda() {
+		
+	}
+	
+	public void adicionarItemNaVenda(){
+		
+	}
+	
+	public void finalizarVenda() {
+		
+	}
+	
 	public ArrayList<Produto> getProdutos() {
 		return produtos;
 	}
