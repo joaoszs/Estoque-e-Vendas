@@ -1,7 +1,7 @@
 package main.br.estoque.service;
 
 import java.util.ArrayList;
-
+import java.util.List;
 import main.br.estoque.model.Produto;
 import main.br.estoque.model.Venda;
 
@@ -46,12 +46,12 @@ public class Loja {
 		
 	}
 	
-	public ArrayList<Produto> getProdutos() {
-		return produtos;
+	public List<Produto> getProdutos() {
+	    return List.copyOf(produtos);
 	}
-	
-	public ArrayList<Venda> getVendas() {
-		return vendas;
+
+	public List<Venda> getVendas() {
+	    return List.copyOf(vendas);
 	}
 	
 	public int getProximoIdProduto() {
