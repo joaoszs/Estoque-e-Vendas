@@ -145,4 +145,22 @@ public class Main {
         );
     }
     
+    private static void testarQuantidadeNegativa() {
+
+        Loja loja = new Loja();
+
+        System.out.println("=== TESTE: QUANTIDADE NEGATIVA ===");
+
+        try {
+            loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), -5);
+
+            System.out.println("FALHOU: deveria lançar uma exceção.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("PASSOU: " + e.getMessage());
+        }
+
+        System.out.println();
+    }
+    
 }
