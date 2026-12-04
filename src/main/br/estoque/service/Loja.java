@@ -1,5 +1,6 @@
 package main.br.estoque.service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import main.br.estoque.model.Produto;
@@ -18,8 +19,12 @@ public class Loja {
 	    this.proximoIdVenda = 1;
 	}
 	
-	public void cadastrarProduto() {
+	public void cadastrarProduto(String nome, BigDecimal preco, int quantidade) {
 		
+		Produto.validar(nome == null || nome.isBlank(),"O nome do produto deve ser informado.");
+	    Produto.validar(preco == null || preco.signum() <= 0,"O preço deve ser maior que zero.");
+	    Produto.validar(quantidade <= 0,"A quantidade deve ser maior que zero.");
+	
 	}
 	
 	public void buscarProdutoPorId() {
