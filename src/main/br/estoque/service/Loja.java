@@ -76,7 +76,13 @@ public class Loja {
 	}
 	
 	public void adicionarEstoque(int id, int quantidade) {
-		
+		Produto.validar(id <=0 , "O id deve ser maior que zero (0)");
+		if (quantidade > 0) {
+			System.out.println("Adicionado " + quantidade +" quantidade com sucesso!");
+			quantidade++;
+		} else {
+			throw new IllegalArgumentException ("Quantidade invalida, verifique a quantidade digitada");
+		}
 	}
 	
 	public void criarVenda() {
