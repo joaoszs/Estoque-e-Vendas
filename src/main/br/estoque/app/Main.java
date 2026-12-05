@@ -20,6 +20,17 @@ public class Main {
     	Produto produtoEncontrado = loja.buscarProdutoPorId(2);
 
     	produtoEncontrado.exibirInformacoes();
+    	
+    	try {
+
+    	    loja.buscarProdutoPorId(99);
+
+    	    System.out.println("FALHOU: deveria lançar uma exceção.");
+
+    	} catch (IllegalArgumentException e) {
+
+    	    System.out.println("PASSOU: " + e.getMessage());
+    	}
     }
 
     private static void testarVendaValida() {
