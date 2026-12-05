@@ -48,8 +48,16 @@ public class Loja {
 	    proximoIdProduto++;
 	}
 	
-	public void buscarProdutoPorId() {
+	public Produto buscarProdutoPorId(int id) {
+		
+			Produto.validar(id <=0 , "O id deve ser maior que zero (0)");
 			
+			for (Produto produto : produtos) {
+				if (produto.getId() == id) {
+					return produto;
+				}
+			}
+			return null;
 		}
 	
 	public void listarProdutos() {
