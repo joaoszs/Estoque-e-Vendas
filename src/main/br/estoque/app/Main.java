@@ -14,12 +14,12 @@ public class Main {
     	
     	Loja loja = new Loja();
 
-    	try {
-    	    loja.cadastrarProduto("Camiseta", new BigDecimal("-55.49"), 10);
+    	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
+    	loja.cadastrarProduto("Calça", new BigDecimal("99.90"), 5);
 
-    	} catch (IllegalArgumentException e) {
-    	    System.out.println("Erro: " + e.getMessage());
-    	}
+    	Produto produtoEncontrado = loja.buscarProdutoPorId(2);
+
+    	produtoEncontrado.exibirInformacoes();
     }
 
     private static void testarVendaValida() {
