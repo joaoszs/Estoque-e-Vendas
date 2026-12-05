@@ -17,6 +17,7 @@ public class Main {
     	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
     	loja.cadastrarProduto("Calça", new BigDecimal("99.90"), 5);
     	loja.cadastrarProduto("Tênis", new BigDecimal("150.00"), 8);
+    	
     	loja.listarProdutos();
     	
     	try {
