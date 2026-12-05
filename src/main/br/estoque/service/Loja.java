@@ -63,6 +63,16 @@ public class Loja {
 	
 	public void listarProdutos() {
 		
+		if (produtos.isEmpty()) {
+			System.out.println("Nenhum produto cadastrado.");
+			return; 
+		}
+		
+		for (Produto produto : produtos) {
+			System.out.println("ID: "+ produto.getId());
+			produto.exibirInformacoes();
+			System.out.println("--------");
+		}
 	}
 	
 	public void adicionarEstoque() {
