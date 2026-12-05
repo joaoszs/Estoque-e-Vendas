@@ -57,7 +57,8 @@ public class Loja {
 					return produto;
 				}
 			}
-			return null;
+			
+			throw new IllegalArgumentException("Produto nao encontrado com o ID: " + id);
 		}
 	
 	public void listarProdutos() {
