@@ -75,7 +75,7 @@ public class Loja {
 		}
 	}
 	
-	public void adicionarEstoque() {
+	public void adicionarEstoque(int id, int quantidade) {
 		
 	}
 	
