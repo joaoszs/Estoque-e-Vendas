@@ -12,11 +12,20 @@ public class Main {
 
     public static void main(String[] args) {
     	
-    	Loja loja = new Loja();
+    	 Loja loja = new Loja();
 
-    	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
-    	loja.adicionarEstoque(1, -5);
-    	loja.listarProdutos();
+    	    Venda venda1 = loja.criarVenda();
+    	    Venda venda2 = loja.criarVenda();
+
+    	    System.out.println("ID venda 1: " + venda1.getId());
+    	    System.out.println("ID venda 2: " + venda2.getId());
+
+    	    System.out.println("Data: " + venda1.getData());
+    	    System.out.println("Finalizada: " + venda1.isFinalizada());
+
+    	    System.out.println("Vendas cadastradas: " + loja.getVendas().size());
+
+    	    System.out.println("Próximo ID: " + loja.getProximoIdVenda());
     
     }
 
