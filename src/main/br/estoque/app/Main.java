@@ -15,9 +15,7 @@ public class Main {
     	Loja loja = new Loja();
 
     	loja.cadastrarProduto("Camiseta", new BigDecimal("55.49"), 10);
-    	loja.cadastrarProduto("Calça", new BigDecimal("99.90"), 5);
-    	loja.cadastrarProduto("Tênis", new BigDecimal("150.00"), 8);
-    	
+    	loja.adicionarEstoque(1, 5);
     	loja.listarProdutos();
     
     }
