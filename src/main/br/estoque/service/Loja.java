@@ -1,6 +1,7 @@
 package main.br.estoque.service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import main.br.estoque.model.Produto;
@@ -82,8 +83,17 @@ public class Loja {
 	    produto.adicionarEstoque(quantidade);
 	}
 	
-	public void criarVenda() {
+	public Venda criarVenda() {
 		
+		Venda novaVenda = new Venda(
+	            proximoIdVenda,
+	            LocalDate.now()
+	    );
+		
+		vendas.add(novaVenda);
+	    proximoIdVenda++;
+	    
+	    return novaVenda;
 	}
 	
 	public void adicionarItemNaVenda(){
