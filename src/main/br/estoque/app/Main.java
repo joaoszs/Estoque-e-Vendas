@@ -272,4 +272,26 @@ public class Main {
                 "Total da venda correto");
     }
     
+    private static void testarFinalizarVendaVazia() {
+
+        System.out.println("=== TESTE: VENDA VAZIA ===");
+
+        Loja loja = new Loja();
+
+        Venda venda = loja.criarVenda();
+
+        try {
+
+            loja.finalizarVenda(venda.getId());
+
+            verificar(false, "Venda vazia não deveria finalizar");
+
+        } catch (IllegalStateException e) {
+
+            verificar(true, "Venda vazia recusada corretamente");
+        }
+
+        verificar(!venda.isFinalizada(),
+                "Venda permanece aberta");
+    }
 }
