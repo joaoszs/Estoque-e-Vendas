@@ -294,4 +294,38 @@ public class Main {
         verificar(!venda.isFinalizada(),
                 "Venda permanece aberta");
     }
+    
+    private static void testarAlterarVendaFinalizada() {
+
+        System.out.println("=== TESTE: ALTERAR VENDA FINALIZADA ===");
+
+        Loja loja = new Loja();
+
+        loja.cadastrarProduto(
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10
+        );
+
+        Venda venda = loja.criarVenda();
+
+        loja.adicionarItemNaVenda(venda.getId(), 1, 3);
+
+        loja.finalizarVenda(venda.getId());
+
+        try {
+
+            loja.adicionarItemNaVenda(venda.getId(), 1, 2);
+
+            verificar(false, "Venda não deveria aceitar novos itens");
+
+        } catch (IllegalStateException e) {
+
+            verificar(true, "Alteração bloqueada corretamente");
+        }
+
+        verificar(venda.getItens().size() == 1,
+                "Itens originais preservados");
+    }
+    
 }
