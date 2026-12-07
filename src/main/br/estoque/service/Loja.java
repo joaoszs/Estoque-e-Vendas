@@ -13,7 +13,6 @@ public class Loja {
 	private ArrayList<Venda> vendas; 
 	private int proximoIdProduto;
 	private int proximoIdVenda;
-	private int idVenda;
 	
 	public Loja() {
 	    this.produtos = new ArrayList<>();
@@ -124,7 +123,7 @@ public class Loja {
 	
 	public void finalizarVenda(int IdVenda) {
 		
-		Venda venda = buscarVendaPorId(idVenda);
+		Venda venda = buscarVendaPorId(IdVenda);
 
 	    venda.finalizar();
 	}
