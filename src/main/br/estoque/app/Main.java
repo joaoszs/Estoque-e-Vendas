@@ -210,4 +210,35 @@ public class Main {
         }
     }
     
+    private static void testarAdicionarItemNaVenda() {
+
+        System.out.println("=== TESTE: ADICIONAR ITEM ===");
+
+        Loja loja = new Loja();
+
+        loja.cadastrarProduto(
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10
+        );
+
+        Venda venda = loja.criarVenda();
+
+        loja.adicionarItemNaVenda(venda.getId(), 1, 3);
+
+        verificar(venda.getItens().size() == 1,
+                "Item adicionado à venda");
+
+        verificar(venda.getItens().get(0).getQuantidade() == 3,
+                "Quantidade correta");
+
+        verificar(venda.calcularTotal()
+                .compareTo(new BigDecimal("166.47")) == 0,
+                "Valor total correto");
+
+        verificar(loja.buscarProdutoPorId(1)
+                .getQuantidadeEstoque() == 10,
+                "Estoque preservado antes da finalização");
+    }
+    
 }
