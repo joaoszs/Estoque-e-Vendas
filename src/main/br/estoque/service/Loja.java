@@ -113,7 +113,12 @@ public class Loja {
 	}
 	
 	public void adicionarItemNaVenda(int IdVenda, int idProduto, int quantidade){
-				
+		
+		Venda venda = buscarVendaPorId(IdVenda);
+	    Produto produto = buscarProdutoPorId(idProduto);
+	    ItemVenda item = new ItemVenda(produto, quantidade);
+
+	    venda.adicionarItem(item);
 	}
 	
 	public void finalizarVenda() {
