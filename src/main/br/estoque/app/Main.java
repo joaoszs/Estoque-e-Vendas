@@ -184,4 +184,30 @@ public class Main {
                 "Próximo ID atualizado");
     }
     
+    private static void testarBuscarVendaPorId() {
+
+        System.out.println("=== TESTE: BUSCAR VENDA ===");
+
+        Loja loja = new Loja();
+
+        loja.criarVenda();
+        loja.criarVenda();
+
+        Venda venda = loja.buscarVendaPorId(2);
+
+        verificar(venda.getId() == 2,
+                "Venda encontrada corretamente");
+
+        try {
+
+            loja.buscarVendaPorId(999);
+
+            verificar(false, "Deveria lançar uma exceção");
+
+        } catch (IllegalArgumentException e) {
+
+            verificar(true, "Venda inexistente identificada");
+        }
+    }
+    
 }
