@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.br.estoque.model.Produto;
 import main.br.estoque.model.Venda;
+import main.br.estoque.model.ItemVenda;
 
 public class Loja {
 	private ArrayList<Produto> produtos; 
@@ -96,8 +97,19 @@ public class Loja {
 	    return novaVenda;
 	}
 	
-	public void adicionarItemNaVenda(){
-		
+	public Venda buscarVendaPorId(int id) {
+
+	    Produto.validar(id <= 0, "O ID deve ser maior que zero.");
+
+	    for (Venda venda : vendas) {
+	        if (venda.getId() == id) {
+	            return venda;
+	        }
+	    }
+	}
+	
+	public void adicionarItemNaVenda(int IdVenda, int idProduto, int quantidade){
+				
 	}
 	
 	public void finalizarVenda() {
