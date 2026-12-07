@@ -169,4 +169,32 @@ public class Main {
         System.out.println("Próximo ID: " + loja.getProximoIdProduto());
     }
     
+    private static void testarCriacaoVenda() {
+
+        System.out.println("=== TESTE: CRIAR VENDA ===");
+
+        Loja loja = new Loja();
+
+        Venda venda1 = loja.criarVenda();
+        Venda venda2 = loja.criarVenda();
+
+        verificar(venda1.getId() == 1,
+                "ID da primeira venda");
+
+        verificar(venda2.getId() == 2,
+                "ID da segunda venda");
+
+        verificar(loja.getVendas().size() == 2,
+                "Quantidade de vendas cadastradas");
+
+        verificar(!venda1.isFinalizada(),
+                "Venda criada com status aberto");
+
+        verificar(venda1.getItens().isEmpty(),
+                "Venda criada sem itens");
+
+        verificar(loja.getProximoIdVenda() == 3,
+                "Próximo ID atualizado");
+    }
+    
 }
