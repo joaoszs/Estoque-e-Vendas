@@ -12,7 +12,17 @@ public class Main {
 
     public static void main(String[] args) {
     	
-    	testarAlterarVendaFinalizada();
+    	testarCriacaoVenda();
+
+        testarBuscarVendaPorId();
+
+        testarAdicionarItemNaVenda();
+
+        testarFinalizarVenda();
+
+        testarFinalizarVendaVazia();
+
+        testarAlterarVendaFinalizada();
     	
     }
 
