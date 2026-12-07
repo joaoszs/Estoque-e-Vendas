@@ -106,6 +106,10 @@ public class Loja {
 	            return venda;
 	        }
 	    }
+	    
+	    throw new IllegalArgumentException(
+	            "Venda não encontrada com o ID: " + id
+	    );
 	}
 	
 	public void adicionarItemNaVenda(int IdVenda, int idProduto, int quantidade){
