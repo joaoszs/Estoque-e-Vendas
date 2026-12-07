@@ -241,4 +241,35 @@ public class Main {
                 "Estoque preservado antes da finalização");
     }
     
+    private static void testarFinalizarVenda() {
+
+        System.out.println("=== TESTE: FINALIZAR VENDA ===");
+
+        Loja loja = new Loja();
+
+        loja.cadastrarProduto(
+                "Camiseta",
+                new BigDecimal("55.49"),
+                10
+        );
+
+        Venda venda = loja.criarVenda();
+
+        loja.adicionarItemNaVenda(venda.getId(), 1, 3);
+
+        loja.finalizarVenda(venda.getId());
+
+        Produto produto = loja.buscarProdutoPorId(1);
+
+        verificar(venda.isFinalizada(),
+                "Venda finalizada com sucesso");
+
+        verificar(produto.getQuantidadeEstoque() == 7,
+                "Estoque atualizado corretamente");
+
+        verificar(venda.calcularTotal()
+                .compareTo(new BigDecimal("166.47")) == 0,
+                "Total da venda correto");
+    }
+    
 }
